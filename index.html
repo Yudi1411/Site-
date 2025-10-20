@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Voxly — Ferramentas de Áudio & Vídeo com IA</title>
+  <meta name="description" content="Voxly — Transcrição, legendas, TTS e ferramentas para áudio e vídeo com uma interface simples.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/wavesurfer.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#home">Voxly</a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+        <a href="#features">Recursos</a>
+        <a href="#tools">Ferramentas</a>
+        <a href="#pricing">Preços</a>
+        <button id="ctaTop" class="btn btn-primary">Começar grátis</button>
+      </nav>
+
+      <div class="nav-controls">
+        <button id="themeToggle" class="icon-btn" aria-label="Alternar tema" title="Alternar tema">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"></svg>
+        </button>
+
+        <button id="menuToggle" class="hamburger" aria-label="Abrir menu" title="Abrir menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+      <nav class="mobile-nav" aria-label="Menu móvel">
+        <a href="#features" class="mobile-link">Recursos</a>
+        <a href="#tools" class="mobile-link">Ferramentas</a>
+        <a href="#pricing" class="mobile-link">Preços</a>
+        <button id="ctaMobile" class="btn btn-primary full">Começar grátis</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-left fade-up">
+        <h1>Transforme áudio e vídeo em conteúdo pronto com IA</h1>
+        <p class="lead">Transcrição automática, legendas multilíngues, TTS e geração rápida — tudo em uma interface simples e segura.</p>
+
+        <!-- BOTÃO DE UPLOAD PRINCIPAL -->
+        <div class="upload-main">
+          <label class="btn btn-primary" for="heroUpload">📤 Enviar arquivo</label>
+          <input type="file" id="heroUpload" accept="audio/*,video/*" hidden />
+        </div>
+
+        <div class="hero-actions">
+          <button id="startBtn" class="btn btn-primary">Testar grátis</button>
+          <a href="#features" class="btn btn-ghost">Ver recursos</a>
+        </div>
+
+        <ul class="benefits">
+          <li>Transcrição com timestamps</li>
+          <li>Export SRT / VTT e traduções</li>
+          <li>Vozes naturais para narração (TTS)</li>
+        </ul>
+      </div>
+
+      <aside class="hero-preview card fade-up" aria-hidden="false">
+        <div class="preview-header">
+          <strong>Preview</strong>
+          <span class="muted">Demo local</span>
+        </div>
+
+        <div id="waveformContainer" class="waveform-container"></div>
+
+        <div class="controls-row">
+          <button class="btn small" id="playPause" aria-label="Reproduzir/pausar">▶</button>
+          <button class="btn small" id="downloadAudio" aria-label="Baixar arquivo carregado">Salvar</button>
+          <div class="upload-area" id="miniUpload" style="position:relative;">
+            <input id="miniFile" type="file" accept="audio/*,video/*" aria-label="Enviar arquivo pequeno" />
+            <span class="small-muted">Enviar arquivo</span>
+          </div>
+        </div>
+
+        <div class="transcript small-muted" id="sampleTranscript">Nenhum arquivo carregado.</div>
+      </aside>
+    </section>
+
+    <section id="features" class="container features">
+      <h2>Recursos principais</h2>
+      <div class="grid features-grid">
+        <article class="card feature-card fade-up" tabindex="0">
+          <div class="ic">🎙️</div>
+          <h3>Speech → Text</h3>
+          <p>Transcrição automática com timestamps e suporte a vários idiomas.</p>
+        </article>
+
+        <article class="card feature-card fade-up" tabindex="0">
+          <div class="ic">📝</div>
+          <h3>Legenda automática</h3>
+          <p>Export SRT/VTT e traduções prontas para YouTube e redes sociais.</p>
+        </article>
+
+        <article class="card feature-card fade-up" tabindex="0">
+          <div class="ic">🔊</div>
+          <h3>Text → Speech</h3>
+          <p>Preview TTS no navegador e integração com provedores comerciais.</p>
+        </article>
+
+        <article class="card feature-card fade-up" tabindex="0">
+          <div class="ic">🎬</div>
+          <h3>Text → Video</h3>
+          <p>Gere vídeos a partir de templates, texto e imagens (integração).</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="tools" class="container tools">
+      <h2>Ferramentas</h2>
+      <div class="grid tools-grid">
+        <div class="card tool-card fade-up" role="region" aria-labelledby="recLabel">
+          <h4 id="recLabel">Gravar / Enviar</h4>
+          <p class="muted">Grave do microfone ou faça upload (drag & drop).</p>
+
+          <div class="recorder">
+            <div id="dropArea" class="drop-area" role="button" tabindex="0" aria-label="Área de arrastar e soltar arquivos">
+              <input id="fileInput" type="file" accept="audio/*,video/*" aria-label="Selecionar arquivo"/>
+              <p>Arraste e solte um arquivo aqui ou clique para selecionar</p>
+            </div>
+
+            <div class="rec-actions">
+              <button id="recordBtn" class="btn" aria-pressed="false">Iniciar Gravação</button>
+              <button id="stopBtn" class="btn btn-ghost" disabled>Parar</button>
+            </div>
+
+            <div class="progress" aria-hidden="true">
+              <div id="uploadProgress" class="progress-bar" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card tool-card fade-up" role="region" aria-labelledby="transLabel">
+          <h4 id="transLabel">Transcrição</h4>
+          <p class="muted">Enviar para transcrever e gerar SRT.</p>
+          <div class="tool-actions">
+            <button id="transcribeBtn" class="btn btn-primary">Transcrever</button>
+            <button id="generateSRT" class="btn">Gerar SRT (demo)</button>
+          </div>
+          <div class="result-box" id="transcriptBox" aria-live="polite"></div>
+        </div>
+
+        <div class="card tool-card fade-up">
+          <h4>Gerador de legendas</h4>
+          <p class="muted">Baixe SRT / VTT (demo) — placeholders para integração.</p>
+          <div class="tool-actions">
+            <button id="downloadSRT" class="btn">Baixar SRT</button>
+            <button id="downloadVTT" class="btn">Baixar VTT</button>
+          </div>
+        </div>
+
+        <div class="card tool-card fade-up">
+          <h4>Text → Speech</h4>
+          <p class="muted">Preview TTS com SpeechSynthesis (demo).</p>
+          <textarea id="ttsText" placeholder="Digite um texto para TTS..." rows="4" aria-label="Texto para TTS"></textarea>
+
+          <!-- Seletor de dubladores (corrigido/alinhado) -->
+          <label for="ttsVoice" class="small-muted" style="display:block; margin-top:10px;">Escolha o dublador</label>
+          <select id="ttsVoice" aria-label="Seleção de voz" style="display:block; width:100%; max-width:100%; box-sizing:border-box;"></select>
+
+          <div class="tool-actions">
+            <button id="ttsBtn" class="btn btn-primary">Ouvir</button>
+            <button id="ttsDownload" class="btn">Salvar (demo)</button>
+            <button id="sendEmailBtn" class="btn" title="Enviar arquivo atual por e-mail">Enviar por e-mail</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dubs" class="container fade-up">
+      <h2>Exemplos de dublagens por IA</h2>
+      <p class="muted">Pequena galeria de exemplos gerados por IA — clique para ampliar.</p>
+      <div class="gallery-grid">
+        <!-- imagens de exemplo via picsum (substitua pelas suas imagens reais se quiser) -->
+        <figure class="gallery-item"><img src="https://picsum.photos/seed/dub1/480/280" alt="Dublagem 1"><figcaption>Dublagem IA — Ex. 1</figcaption></figure>
+        <figure class="gallery-item"><img src="https://picsum.photos/seed/dub2/480/280" alt="Dublagem 2"><figcaption>Dublagem IA — Ex. 2</figcaption></figure>
+        <figure class="gallery-item"><img src="https://picsum.photos/seed/dub3/480/280" alt="Dublagem 3"><figcaption>Dublagem IA — Ex. 3</figcaption></figure>
+        <figure class="gallery-item"><img src="https://picsum.photos/seed/dub4/480/280" alt="Dublagem 4"><figcaption>Dublagem IA — Ex. 4</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="pricing" class="container pricing fade-up">
+  <h2>Preços</h2>
+  <div class="grid pricing-grid">
+    <div class="card tier">
+      <h3>Free</h3>
+      <p class="muted">Teste limitado</p>
+      <p class="price">R$0 <small>/mês</small></p>
+      <ul>
+        <li>Transcrição básica</li>
+        <li>Limite mensal</li>
+      </ul>
+      <button class="btn btn-primary btn-register" data-plan="Free">Criar conta</button>
+    </div>
+
+    <div class="card tier featured">
+      <h3>Pro</h3>
+      <p class="muted">Para criadores</p>
+      <p class="price">R$49 <small>/mês</small></p>
+      <ul>
+        <li>Transcrição priorizada</li>
+        <li>Mais vozes TTS</li>
+      </ul>
+      <button class="btn btn-primary btn-register" data-plan="Pro">Assinar Pro</button>
+    </div>
+
+    <div class="card tier">
+      <h3>Enterprise</h3>
+      <p class="muted">Soluções custom</p>
+      <p class="price">Sob consulta</p>
+      <ul>
+        <li>API dedicada</li>
+        <li>SSO e SLA</li>
+      </ul>
+      <button class="btn">Falar com vendas</button>
+    </div>
+  </div>
+</section>
+
+
+        <div class="card tier">
+          <h3>Enterprise</h3>
+          <p class="muted">Soluções custom</p>
+          <p class="price">Sob consulta</p>
+          <ul>
+            <li>API dedicada</li>
+            <li>SSO e SLA</li>
+          </ul>
+          <button class="btn">Falar com vendas</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-grid">
+      <div>
+        <strong>Voxly</strong>
+        <p class="muted">Ferramentas AI para áudio e vídeo — demo local.</p>
+      </div>
+
+      <div>
+        <h5>Links</h5>
+        <ul class="footer-links">
+          <li><a href="#features">Recursos</a></li>
+          <li><a href="#tools">Ferramentas</a></li>
+          <li><a href="#pricing">Preços</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>Contato</h5>
+        <p class="muted">freeela977@gmail.com</p>
+      </div>
+    </div>
+    <small class="muted">© <span id="year"></span> Voxly — Todos os direitos reservados.</small>
+  </footer>
+
+  <script src="app.js" defer></script>
+  <!-- Modal de cadastro -->
+<div id="registerModal" class="modal hidden">
+  <div class="modal-content">
+    <h3>Criar conta / Assinar</h3>
+    <form id="formRegister">
+      <input type="hidden" id="planField" name="plan" value="Free" />
+      <label>Nome</label>
+      <input name="name" placeholder="Seu nome" required />
+      <label>E-mail</label>
+      <input type="email" name="email" placeholder="Seu e-mail" required />
+      <label>Senha</label>
+      <input type="password" name="password" placeholder="Senha" required />
+      <div class="tool-actions">
+        <button class="btn btn-primary" type="submit">Enviar</button>
+        <button class="btn btn-ghost" type="button" id="closeModal">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="app.js" defer></script>
+
+</body>
+</html>
